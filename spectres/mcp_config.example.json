@@ -1,0 +1,60 @@
+{
+  "_comment": "Drop-in MCP client config for Spectre Swarm Runtime MCP Server (stdio JSON-RPC 2.0, Python stdlib only). Replace <REPO_ROOT> with your local spectre-swarm-runtime path. Keep real API keys strictly in OS environment variables.",
+  "mcpServers": {
+    "spectre-crm": {
+      "command": "python",
+      "args": [
+        "<REPO_ROOT>/spectres/spectre_mcp_server.py"
+      ],
+      "env": {
+        "PYTHONUTF8": "1",
+        "SPECTRE_STATE_DIR": "<REPO_ROOT>/examples/sample_state"
+      }
+    }
+  },
+  "clients": {
+    "claude_code": {
+      "config_path": "~/.claude.json or .mcp.json",
+      "block": {
+        "mcpServers": {
+          "spectre-crm": {
+            "command": "python",
+            "args": [
+              "<REPO_ROOT>/spectres/spectre_mcp_server.py"
+            ],
+            "env": {
+              "PYTHONUTF8": "1",
+              "SPECTRE_STATE_DIR": "<REPO_ROOT>/examples/sample_state"
+            }
+          }
+        }
+      }
+    },
+    "codex": {
+      "config_path": "~/.codex/config.toml",
+      "toml_lines": [
+        "[mcp_servers.spectre-crm]",
+        "command = \"python\"",
+        "args = [\"<REPO_ROOT>/spectres/spectre_mcp_server.py\"]",
+        "env = { PYTHONUTF8 = \"1\", SPECTRE_STATE_DIR = \"<REPO_ROOT>/examples/sample_state\" }"
+      ]
+    },
+    "antigravity_gemini": {
+      "config_path": "~/.gemini/antigravity/mcp_config.json",
+      "block": {
+        "mcpServers": {
+          "spectre-crm": {
+            "command": "python",
+            "args": [
+              "<REPO_ROOT>/spectres/spectre_mcp_server.py"
+            ],
+            "env": {
+              "PYTHONUTF8": "1",
+              "SPECTRE_STATE_DIR": "<REPO_ROOT>/examples/sample_state"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+# Spectre Swarm Runtime dependencies
+# Core queue, blueprint compiler, fail-closed hooks, watcher, and local simulator run on
+# Python 3.10+ stdlib with zero mandatory third-party packages.
+#
+# Install google-antigravity to enable live Gemini (LocalAgentConfig) and local RTX 5080
+# OpenAI-compatible (LocalOpenAIAgentConfig) execution:
+google-antigravity>=0.1.0

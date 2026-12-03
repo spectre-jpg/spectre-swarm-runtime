@@ -1,0 +1,85 @@
+{
+  "meta": {
+    "sprint": "Spectre Studios Demo Operations Sprint",
+    "timezone": "America/Phoenix (MST, UTC-7)",
+    "currency": "USD",
+    "updated_at": "2026-12-01"
+  },
+  "entity": {
+    "name": "Spectre Studios LLC",
+    "state": "Arizona",
+    "type": "LLC",
+    "status": "Active",
+    "email": "hello@spectrestudios.dev"
+  },
+  "caps": {
+    "cash_cap": 2000.0,
+    "gcp_credit_cap": 200.0,
+    "gcp_credit_used": 0.0,
+    "tax_reserve_rate": 0.3
+  },
+  "expenses": [
+    {
+      "id": "exp-001",
+      "date": "2026-12-01",
+      "description": "Demo sandbox domain registration",
+      "amount": 25.0,
+      "category": "Domain",
+      "status": "Paid",
+      "payment_source": "Cash Cap",
+      "notes": "Synthetic sample entry for standalone demo verification"
+    },
+    {
+      "id": "exp-002",
+      "date": "2026-12-01",
+      "description": "Demo testing compute allocation",
+      "amount": 40.0,
+      "category": "Tools",
+      "status": "Pending",
+      "payment_source": "Cash Cap",
+      "notes": "Synthetic pending hold to illustrate committed cap tracking"
+    }
+  ],
+  "payments": [
+    {
+      "id": "pay-001",
+      "date": "2026-12-01",
+      "client": "Northline Demo Client",
+      "amount": 395.0,
+      "lane": "Proof-First Dev & Spreadsheets",
+      "method": "Stripe Card",
+      "status": "Cleared",
+      "notes": "Synthetic cleared invoice for sample tax-reserve math"
+    }
+  ],
+  "reserve_buckets": [
+    {
+      "id": "res-outreach",
+      "name": "Outreach Budget",
+      "allocated": 300.0,
+      "spent": 0.0,
+      "status": "Gated",
+      "gate_rule": "Require owner signoff before spend"
+    },
+    {
+      "id": "res-unallocated",
+      "name": "Unallocated Reserve",
+      "allocated": 1635.0,
+      "spent": 0.0,
+      "status": "Reserve",
+      "gate_rule": "Protected reserve inside $2,000 hard cap"
+    }
+  ],
+  "mercury_accounts": [],
+  "revenue_lanes": [
+    {
+      "id": "lane-1",
+      "name": "Proof-First Fixed-Scope Sprints",
+      "status": "Active",
+      "stage": "live",
+      "pricing": "$395-$1,200 Fixed",
+      "notes": "Lead with working sample preview before commitment."
+    }
+  ],
+  "settlement_calendar": []
+}

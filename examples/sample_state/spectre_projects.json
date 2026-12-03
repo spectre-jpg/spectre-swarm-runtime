@@ -1,0 +1,52 @@
+{
+  "updated_at": "2026-12-01T12:00:00Z",
+  "projects": [
+    {
+      "id": "proj-swarm",
+      "name": "Spectre Swarm Runtime",
+      "category": "AI Infrastructure",
+      "status": "Active",
+      "next_milestone": "Verify atomic inbox queue and 13-tool MCP guardrails",
+      "tasks": [
+        {
+          "id": "task-101",
+          "title": "Validate fail-closed dual Master STOP sentinels",
+          "done": true
+        },
+        {
+          "id": "task-102",
+          "title": "Run dry-run Confirm-to-Act approval simulation",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "proj-demos",
+      "name": "Proof-First Demo Library",
+      "category": "Client Sprints",
+      "status": "Shipping",
+      "next_milestone": "Maintain 10 live interactive starter demos",
+      "tasks": [
+        {
+          "id": "task-201",
+          "title": "Verify 101-formula Excel tie-out assertions",
+          "done": true
+        }
+      ]
+    },
+    {
+      "id": "proj-lotus",
+      "name": "Project Lotus",
+      "category": "Games",
+      "status": "Planned",
+      "next_milestone": "Combat vertical slice greybox",
+      "tasks": [
+        {
+          "id": "task-301",
+          "title": "Validate seeded procedural room graph reachability",
+          "done": false
+        }
+      ]
+    }
+  ]
+}

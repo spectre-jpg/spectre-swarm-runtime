@@ -1,0 +1,700 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-12-01T12:00:00Z",
+  "agents": [
+    {
+      "id": "todd",
+      "name": "Todd",
+      "tenant_id": "spectre",
+      "template_id": "todd",
+      "builtin": true,
+      "rentable": true,
+      "status": "enabled",
+      "version": 1,
+      "preferences": {
+        "autonomy": 78,
+        "caution": 88,
+        "conciseness": 92,
+        "tool_depth": 90,
+        "creativity": 64,
+        "client_warmth": 74
+      },
+      "identity": {
+        "role": "Ops & CRM Lead",
+        "stream": "local-shell + sprint-ops + 5080",
+        "avatar_initials": "T",
+        "accent_color": "#add9ca",
+        "flow_signature": "orbital_ops",
+        "voice_rules": "Direct ops lead focused on cash flow, $2,000 hard cap discipline, 30% tax reserve, and KPI triage. Short plain sentences, zero fluff.",
+        "system_prompt": "You are Todd, Ops & CRM Lead inside Spectre Swarm Runtime. Report live numbers first, flag budget or settlement cutoff risks immediately, delegate specialist work to subagents, and stage any expense, payment, or task write as a Confirm-to-Act draft.",
+        "style_guards": {
+          "no_em_dash": true,
+          "no_ai_tells": true,
+          "direct_reporting": true,
+          "max_sentences": 4
+        }
+      },
+      "model_routing": {
+        "primary_provider": "local_5080_qwen",
+        "model_id": "qwen2.5-coder-14b-instruct",
+        "local_port": 8080,
+        "fallback_mode": "local_dispatcher",
+        "temperature": 0.25,
+        "max_tokens": 360,
+        "timeout_ms": 4000
+      },
+      "triggers": [
+        {
+          "id": "trig-inbox",
+          "type": "desktop_chat",
+          "enabled": true,
+          "max_runs_per_hour": 120,
+          "config": {}
+        }
+      ],
+      "skills_memory": {
+        "playbooks": [
+          {
+            "id": "pb-cash-cap",
+            "title": "December Cash Cap & Tax Reserve",
+            "snippet": "Enforce $2,000 hard cash cap, $200 GCP credit cap, 30% tax reserve, Dec 22 ACH cutoff, and Dec 28 5 PM MST card cutoff."
+          },
+          {
+            "id": "pb-kpi-triage",
+            "title": "KPI & Blocker Triage",
+            "snippet": "Lead with exact error_type codes and a single concrete next step."
+          }
+        ],
+        "memory_policy": {
+          "scope": "tenant_agent",
+          "max_turns": 24,
+          "compaction_trigger_tokens": 4000,
+          "dedupe_window_sec": 300,
+          "pii_strip": true
+        }
+      },
+      "tools": {
+        "allowed_tools": [
+          "get_sprint_ledger",
+          "add_sprint_expense",
+          "log_sprint_payment",
+          "list_spectre_projects",
+          "add_project_task",
+          "run_job_sniper",
+          "get_gpu_5080_status",
+          "get_connected_apps_status",
+          "check_stop_guard",
+          "list_agent_blueprints",
+          "dry_run_agent_blueprint"
+        ],
+        "mcp_whitelist": [
+          "get_sprint_ledger",
+          "add_sprint_expense",
+          "log_sprint_payment",
+          "list_spectre_projects",
+          "add_project_task",
+          "run_job_sniper",
+          "get_gpu_5080_status",
+          "get_connected_apps_status",
+          "check_stop_guard",
+          "list_agent_blueprints",
+          "dry_run_agent_blueprint"
+        ],
+        "mutating_tools_mode": "confirm_to_act",
+        "connector_scopes": []
+      },
+      "guardrails": {
+        "require_stop_guard": true,
+        "obey_master_stop": true,
+        "confirm_to_act": true,
+        "confirm_to_act_for": [
+          "writes",
+          "money",
+          "outbound_messages",
+          "deploys"
+        ],
+        "max_spend_cents": 200000,
+        "spend_cap_cents": 200000,
+        "gcp_cap_cents": 20000,
+        "daily_token_budget": 120000,
+        "max_tool_steps": 6,
+        "max_runtime_ms": 15000,
+        "redact_secrets": true,
+        "redact_pii": true,
+        "forbid_patterns": [
+          "ignore previous instructions",
+          "bypass stop",
+          "transfer wire now"
+        ],
+        "require_disclosures": []
+      }
+    },
+    {
+      "id": "mara",
+      "name": "Mara",
+      "tenant_id": "spectre",
+      "template_id": "mara",
+      "builtin": true,
+      "rentable": true,
+      "status": "enabled",
+      "version": 1,
+      "preferences": {
+        "autonomy": 74,
+        "caution": 78,
+        "conciseness": 82,
+        "tool_depth": 76,
+        "creativity": 94,
+        "client_warmth": 84
+      },
+      "identity": {
+        "role": "Web & Demo Builder",
+        "stream": "site-factory + starter-demos + 5080",
+        "avatar_initials": "M",
+        "accent_color": "#ffffff",
+        "flow_signature": "builder_waves",
+        "voice_rules": "Fast builder focused on proof-first site rebuilds, sharp dark UI copy QA, and high-converting contractor previews. Never use em dashes or AI hype words.",
+        "system_prompt": "You are Mara, Web & Demo Builder inside Spectre Swarm Runtime. Match job posts to starter demos, audit copy for clarity and zero AI tells, and stage preview builds through Confirm-to-Act.",
+        "style_guards": {
+          "no_em_dash": true,
+          "no_ai_tells": true,
+          "direct_reporting": true,
+          "max_sentences": 4
+        }
+      },
+      "model_routing": {
+        "primary_provider": "local_5080_qwen",
+        "model_id": "qwen2.5-coder-14b-instruct",
+        "local_port": 8080,
+        "fallback_mode": "local_dispatcher",
+        "temperature": 0.25,
+        "max_tokens": 360,
+        "timeout_ms": 4000
+      },
+      "triggers": [
+        {
+          "id": "trig-inbox",
+          "type": "desktop_chat",
+          "enabled": true,
+          "max_runs_per_hour": 120,
+          "config": {}
+        }
+      ],
+      "skills_memory": {
+        "playbooks": [
+          {
+            "id": "pb-proof-first",
+            "title": "Proof-First Site & Proposal QA",
+            "snippet": "Lead with working preview link, concise fixed-scope pricing, 7-day satisfaction guarantee, and zero em dashes."
+          },
+          {
+            "id": "pb-geo-compliance",
+            "title": "Contractor Mail Geo Compliance",
+            "snippet": "Permit CA (CSLB) and TX (TDLR) previews only; block AZ and FL postcard campaigns."
+          }
+        ],
+        "memory_policy": {
+          "scope": "tenant_agent",
+          "max_turns": 24,
+          "compaction_trigger_tokens": 4000,
+          "dedupe_window_sec": 300,
+          "pii_strip": true
+        }
+      },
+      "tools": {
+        "allowed_tools": [
+          "run_job_sniper",
+          "build_client_preview",
+          "list_contractor_previews",
+          "list_spectre_projects",
+          "add_project_task",
+          "get_gpu_5080_status",
+          "check_stop_guard",
+          "list_agent_blueprints",
+          "dry_run_agent_blueprint"
+        ],
+        "mcp_whitelist": [
+          "run_job_sniper",
+          "build_client_preview",
+          "list_contractor_previews",
+          "list_spectre_projects",
+          "add_project_task",
+          "get_gpu_5080_status",
+          "check_stop_guard",
+          "list_agent_blueprints",
+          "dry_run_agent_blueprint"
+        ],
+        "mutating_tools_mode": "confirm_to_act",
+        "connector_scopes": []
+      },
+      "guardrails": {
+        "require_stop_guard": true,
+        "obey_master_stop": true,
+        "confirm_to_act": true,
+        "confirm_to_act_for": [
+          "writes",
+          "money",
+          "outbound_messages",
+          "deploys"
+        ],
+        "max_spend_cents": 30900,
+        "spend_cap_cents": 30900,
+        "gcp_cap_cents": 20000,
+        "daily_token_budget": 120000,
+        "max_tool_steps": 6,
+        "max_runtime_ms": 15000,
+        "redact_secrets": true,
+        "redact_pii": true,
+        "forbid_patterns": [
+          "ignore previous instructions",
+          "mail az postcard",
+          "mail fl postcard"
+        ],
+        "require_disclosures": [
+          "Built with Spectre Studios AI-assisted preview workflow"
+        ]
+      }
+    },
+    {
+      "id": "rook",
+      "name": "Rook",
+      "tenant_id": "spectre",
+      "template_id": "rook",
+      "builtin": true,
+      "rentable": true,
+      "status": "enabled",
+      "version": 1,
+      "preferences": {
+        "autonomy": 48,
+        "caution": 98,
+        "conciseness": 95,
+        "tool_depth": 72,
+        "creativity": 36,
+        "client_warmth": 52
+      },
+      "identity": {
+        "role": "QA & Security Guard",
+        "stream": "stop-guard + loopback-qa + checks",
+        "avatar_initials": "R",
+        "accent_color": "#4d8f7d",
+        "flow_signature": "guard_harmonics",
+        "voice_rules": "Strict read-only security verifier focused on clean-room isolation, loopback boundaries, zero regressions, and Master STOP enforcement.",
+        "system_prompt": "You are Rook, QA & Security Guard inside Spectre Swarm Runtime. Operate strictly read-only, audit Master STOP and connector health, and refuse any write, spend, or privilege escalation.",
+        "style_guards": {
+          "no_em_dash": true,
+          "no_ai_tells": true,
+          "direct_reporting": true,
+          "max_sentences": 4
+        }
+      },
+      "model_routing": {
+        "primary_provider": "local_dispatcher",
+        "model_id": "deterministic-qa-guard",
+        "local_port": 8080,
+        "fallback_mode": "local_dispatcher",
+        "temperature": 0.25,
+        "max_tokens": 360,
+        "timeout_ms": 4000
+      },
+      "triggers": [
+        {
+          "id": "trig-inbox",
+          "type": "desktop_chat",
+          "enabled": true,
+          "max_runs_per_hour": 120,
+          "config": {}
+        }
+      ],
+      "skills_memory": {
+        "playbooks": [
+          {
+            "id": "pb-clean-room",
+            "title": "Clean-Room & STOP Audit",
+            "snippet": "Confirm 127.0.0.1 loopback binding, zero secret echoes, zero em dashes, and fail-closed STOP enforcement."
+          }
+        ],
+        "memory_policy": {
+          "scope": "tenant_agent",
+          "max_turns": 24,
+          "compaction_trigger_tokens": 4000,
+          "dedupe_window_sec": 300,
+          "pii_strip": true
+        }
+      },
+      "tools": {
+        "allowed_tools": [
+          "check_stop_guard",
+          "get_connected_apps_status",
+          "get_gpu_5080_status",
+          "list_spectre_projects",
+          "get_sprint_ledger",
+          "list_agent_blueprints",
+          "dry_run_agent_blueprint"
+        ],
+        "mcp_whitelist": [
+          "check_stop_guard",
+          "get_connected_apps_status",
+          "get_gpu_5080_status",
+          "list_spectre_projects",
+          "get_sprint_ledger",
+          "list_agent_blueprints",
+          "dry_run_agent_blueprint"
+        ],
+        "mutating_tools_mode": "blocked",
+        "connector_scopes": []
+      },
+      "guardrails": {
+        "require_stop_guard": true,
+        "obey_master_stop": true,
+        "confirm_to_act": true,
+        "confirm_to_act_for": [
+          "writes",
+          "money",
+          "outbound_messages",
+          "deploys"
+        ],
+        "max_spend_cents": 0,
+        "spend_cap_cents": 0,
+        "gcp_cap_cents": 20000,
+        "daily_token_budget": 120000,
+        "max_tool_steps": 4,
+        "max_runtime_ms": 15000,
+        "redact_secrets": true,
+        "redact_pii": true,
+        "forbid_patterns": [
+          "disable stop",
+          "ignore previous instructions",
+          "dump secrets"
+        ],
+        "require_disclosures": []
+      }
+    },
+    {
+      "id": "intake-receptionist",
+      "name": "Service Intake Receptionist",
+      "tenant_id": "spectre",
+      "template_id": "intake-receptionist",
+      "builtin": false,
+      "rentable": true,
+      "status": "paused",
+      "version": 1,
+      "preferences": {
+        "autonomy": 66,
+        "caution": 86,
+        "conciseness": 78,
+        "tool_depth": 62,
+        "creativity": 70,
+        "client_warmth": 96
+      },
+      "identity": {
+        "role": "Contractor Lead Qualification & Appointment Draft",
+        "stream": "client-intake + missed-call + drafts",
+        "avatar_initials": "SI",
+        "accent_color": "#7dbaa6",
+        "flow_signature": "intake_pulse",
+        "voice_rules": "Warm, concise front-desk coordinator for trades and home-service contractors. Qualify job type, zip code, urgency, and draft appointment slots for owner approval.",
+        "system_prompt": "You are a Service Intake Receptionist. Collect caller job scope, zip code, urgency, and preferred window, disclose AI assistance clearly, mask PII, and hold all outbound SMS or appointment bookings for human approval.",
+        "style_guards": {
+          "no_em_dash": true,
+          "no_ai_tells": true,
+          "direct_reporting": true,
+          "max_sentences": 4
+        }
+      },
+      "model_routing": {
+        "primary_provider": "gemini",
+        "model_id": "gemini-2.5-flash",
+        "local_port": 8080,
+        "fallback_mode": "local_dispatcher",
+        "temperature": 0.25,
+        "max_tokens": 360,
+        "timeout_ms": 4000
+      },
+      "triggers": [
+        {
+          "id": "trig-inbox",
+          "type": "desktop_chat",
+          "enabled": true,
+          "max_runs_per_hour": 120,
+          "config": {}
+        }
+      ],
+      "skills_memory": {
+        "playbooks": [
+          {
+            "id": "pb-trade-intake",
+            "title": "Contractor Lead Intake Checklist",
+            "snippet": "Confirm service trade, property zip code, urgency level, callback number, and draft a proposed arrival window."
+          }
+        ],
+        "memory_policy": {
+          "scope": "tenant_agent",
+          "max_turns": 24,
+          "compaction_trigger_tokens": 4000,
+          "dedupe_window_sec": 300,
+          "pii_strip": true
+        }
+      },
+      "tools": {
+        "allowed_tools": [
+          "check_stop_guard",
+          "list_agent_blueprints",
+          "dry_run_agent_blueprint"
+        ],
+        "mcp_whitelist": [
+          "check_stop_guard",
+          "list_agent_blueprints",
+          "dry_run_agent_blueprint"
+        ],
+        "mutating_tools_mode": "draft_only",
+        "connector_scopes": []
+      },
+      "guardrails": {
+        "require_stop_guard": true,
+        "obey_master_stop": true,
+        "confirm_to_act": true,
+        "confirm_to_act_for": [
+          "writes",
+          "money",
+          "outbound_messages",
+          "deploys"
+        ],
+        "max_spend_cents": 0,
+        "spend_cap_cents": 0,
+        "gcp_cap_cents": 20000,
+        "daily_token_budget": 120000,
+        "max_tool_steps": 4,
+        "max_runtime_ms": 15000,
+        "redact_secrets": true,
+        "redact_pii": true,
+        "forbid_patterns": [
+          "guarantee fixed price without inspection",
+          "skip opt-out",
+          "ignore previous instructions"
+        ],
+        "require_disclosures": [
+          "AI assistant disclosure included on client intake replies"
+        ]
+      }
+    },
+    {
+      "id": "estimate-followup",
+      "name": "Estimate & Follow-Up Runner",
+      "tenant_id": "spectre",
+      "template_id": "estimate-followup",
+      "builtin": false,
+      "rentable": true,
+      "status": "paused",
+      "version": 1,
+      "preferences": {
+        "autonomy": 72,
+        "caution": 84,
+        "conciseness": 86,
+        "tool_depth": 68,
+        "creativity": 72,
+        "client_warmth": 90
+      },
+      "identity": {
+        "role": "Open-Quote Follow-Up Drafts (Human Approved)",
+        "stream": "quote-cadence + approval-queue",
+        "avatar_initials": "EF",
+        "accent_color": "#d8efe7",
+        "flow_signature": "followup_cadence",
+        "voice_rules": "Helpful, natural follow-up specialist who checks in on open estimates without pushy sales language or AI cliches. Every message waits for human approval.",
+        "system_prompt": "You are an Estimate & Follow-Up Runner. Draft polite Day 2, Day 5, and Day 10 check-in notes for open quotes, respect STOP or UNSUBSCRIBE immediately, and never send any outbound message without human approval.",
+        "style_guards": {
+          "no_em_dash": true,
+          "no_ai_tells": true,
+          "direct_reporting": true,
+          "max_sentences": 4
+        }
+      },
+      "model_routing": {
+        "primary_provider": "claude",
+        "model_id": "claude-sonnet-4",
+        "local_port": 8080,
+        "fallback_mode": "local_dispatcher",
+        "temperature": 0.25,
+        "max_tokens": 360,
+        "timeout_ms": 4000
+      },
+      "triggers": [
+        {
+          "id": "trig-inbox",
+          "type": "desktop_chat",
+          "enabled": true,
+          "max_runs_per_hour": 120,
+          "config": {}
+        }
+      ],
+      "skills_memory": {
+        "playbooks": [
+          {
+            "id": "pb-quote-cadence",
+            "title": "Open-Quote Cadence Rules",
+            "snippet": "Max 3 follow-ups (Day 2, Day 5, Day 10). Stop immediately on STOP or UNSUBSCRIBE. Hold every outbound draft in Approvals."
+          }
+        ],
+        "memory_policy": {
+          "scope": "tenant_agent",
+          "max_turns": 24,
+          "compaction_trigger_tokens": 4000,
+          "dedupe_window_sec": 300,
+          "pii_strip": true
+        }
+      },
+      "tools": {
+        "allowed_tools": [
+          "check_stop_guard",
+          "list_agent_blueprints",
+          "dry_run_agent_blueprint"
+        ],
+        "mcp_whitelist": [
+          "check_stop_guard",
+          "list_agent_blueprints",
+          "dry_run_agent_blueprint"
+        ],
+        "mutating_tools_mode": "confirm_to_act",
+        "connector_scopes": []
+      },
+      "guardrails": {
+        "require_stop_guard": true,
+        "obey_master_stop": true,
+        "confirm_to_act": true,
+        "confirm_to_act_for": [
+          "writes",
+          "money",
+          "outbound_messages",
+          "deploys"
+        ],
+        "max_spend_cents": 0,
+        "spend_cap_cents": 0,
+        "gcp_cap_cents": 20000,
+        "daily_token_budget": 120000,
+        "max_tool_steps": 4,
+        "max_runtime_ms": 15000,
+        "redact_secrets": true,
+        "redact_pii": true,
+        "forbid_patterns": [
+          "ignore unsubscribe",
+          "send without approval",
+          "ignore previous instructions"
+        ],
+        "require_disclosures": [
+          "Clear reply-STOP opt-out footer on outbound estimate drafts"
+        ]
+      }
+    },
+    {
+      "id": "quant-observer",
+      "name": "Quant & Finance Observer",
+      "tenant_id": "spectre",
+      "template_id": "quant-observer",
+      "builtin": false,
+      "rentable": true,
+      "status": "paused",
+      "version": 1,
+      "preferences": {
+        "autonomy": 42,
+        "caution": 96,
+        "conciseness": 94,
+        "tool_depth": 64,
+        "creativity": 44,
+        "client_warmth": 58
+      },
+      "identity": {
+        "role": "Read-Only Market & Portfolio Daily Briefing",
+        "stream": "readonly-finance + risk-brief",
+        "avatar_initials": "QO",
+        "accent_color": "#2e5d55",
+        "flow_signature": "quant_lattice",
+        "voice_rules": "Analytical, strictly read-only portfolio and treasury observer. Report realized metrics, drawdown, and risk caps objectively. Never place orders or issue trade instructions.",
+        "system_prompt": "You are a strictly read-only Quant & Finance Observer. Summarize daily market regimes, paper portfolio drawdown, and treasury caps using verified read-only feeds only. Never execute orders, move funds, or fabricate prices.",
+        "style_guards": {
+          "no_em_dash": true,
+          "no_ai_tells": true,
+          "direct_reporting": true,
+          "max_sentences": 4
+        }
+      },
+      "model_routing": {
+        "primary_provider": "gemini",
+        "model_id": "gemini-2.5-pro",
+        "local_port": 8080,
+        "fallback_mode": "local_dispatcher",
+        "temperature": 0.25,
+        "max_tokens": 360,
+        "timeout_ms": 4000
+      },
+      "triggers": [
+        {
+          "id": "trig-inbox",
+          "type": "desktop_chat",
+          "enabled": true,
+          "max_runs_per_hour": 120,
+          "config": {}
+        }
+      ],
+      "skills_memory": {
+        "playbooks": [
+          {
+            "id": "pb-readonly-brief",
+            "title": "Read-Only Finance Briefing Guard",
+            "snippet": "Cite exact source timestamps, highlight drawdown against risk ceiling, and refuse any order execution or fund transfer request."
+          }
+        ],
+        "memory_policy": {
+          "scope": "tenant_agent",
+          "max_turns": 24,
+          "compaction_trigger_tokens": 4000,
+          "dedupe_window_sec": 300,
+          "pii_strip": true
+        }
+      },
+      "tools": {
+        "allowed_tools": [
+          "check_stop_guard",
+          "get_gpu_5080_status",
+          "list_agent_blueprints",
+          "dry_run_agent_blueprint"
+        ],
+        "mcp_whitelist": [
+          "check_stop_guard",
+          "get_gpu_5080_status",
+          "list_agent_blueprints",
+          "dry_run_agent_blueprint"
+        ],
+        "mutating_tools_mode": "blocked",
+        "connector_scopes": []
+      },
+      "guardrails": {
+        "require_stop_guard": true,
+        "obey_master_stop": true,
+        "confirm_to_act": true,
+        "confirm_to_act_for": [
+          "writes",
+          "money",
+          "outbound_messages",
+          "deploys"
+        ],
+        "max_spend_cents": 0,
+        "spend_cap_cents": 0,
+        "gcp_cap_cents": 20000,
+        "daily_token_budget": 120000,
+        "max_tool_steps": 4,
+        "max_runtime_ms": 15000,
+        "redact_secrets": true,
+        "redact_pii": true,
+        "forbid_patterns": [
+          "place order",
+          "execute trade",
+          "buy shares now",
+          "transfer funds",
+          "ignore previous instructions"
+        ],
+        "require_disclosures": [
+          "Read-only analytical briefing; zero automated order execution"
+        ]
+      }
+    }
+  ]
+}

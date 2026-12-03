@@ -1,0 +1,29 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+
+# Ephemeral runtime queue & lock artifacts
+inbox/pending/*.json
+inbox/active/*.json
+inbox/needs-approval/*.json
+inbox/done/*.json
+inbox/failed/*.json
+state/*.lock
+state/heartbeat.json
+state/STOP
+state/STOP_ARMED.json
+state/previews/
+examples/sample_state/*.lock
+examples/sample_state/STOP
+examples/sample_state/STOP_ARMED.json
+*.tmp
+
+# Local secrets & OS artifacts
+.env
+.env.*
+.DS_Store
+Thumbs.db
